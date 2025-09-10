@@ -543,6 +543,11 @@
         document.getElementById('updateForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
+            if (!isAdminLoggedIn) {
+                alert('Please login as admin first!');
+                return;
+            }
+            
             const newUpdate = {
                 id: updates.length + 1,
                 type: document.getElementById('updateType').value,
@@ -563,6 +568,16 @@
             
             // Show success message
             alert('Update added successfully!');
+        });
+
+        // Handle admin login form submission
+        document.getElementById('loginForm').addEventListener('submit', handleAdminLogin);
+
+        // Close login modal when clicking outside of it
+        document.getElementById('loginModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLoginModal();
+            }
         });
 
         // Smooth scrolling for navigation links
